@@ -1,0 +1,25 @@
+---
+// Shell shared by every inner page (Spanish only)
+import Layout from "./Layout.astro";
+import Header from "../components/Header.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: object[];
+  ogType?: "website" | "article";
+  noindex?: boolean;
+}
+---
+
+<Layout {...Astro.props} lang="es">
+  <Header lang="es" />
+  <main>
+    <slot />
+    <Contact lang="es" />
+  </main>
+  <Footer lang="es" />
+</Layout>

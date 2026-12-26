@@ -1,0 +1,52 @@
+---
+import { getCollection, render } from "astro:content";
+import PageLayout from "../../layouts/PageLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import Faq from "../../components/Faq.astro";
+import { ORG_ID, SITE_URL, breadcrumbSchema, faqSchema } from "../../data/site";
+
+export const getStaticPaths = async () =>
+  (await getCollection("blog")).map((post) => ({ params: { slug: post.id }, props: { post } }));
+
+const { post } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+const path = `/blog/${post.id}/`;
+const updated = data.updated ?? data.published;
+const crumbs = [
+  { name: "Inicio", path: "/" },
+  { name: "Blog", path: "/blog/" },
+  { name: data.title, path },
+];
+const schema = [
+  {
+    "@type": "BlogPosting",
+    headline: data.title,
+    description: data.description,
+    datePublished: data.published.toISOString(),
+    dateModified: updated.toISOString(),
+    inLanguage: "es-EC",
+    image: `${SITE_URL}/og-image.png`,
+    mainEntityOfPage: `${SITE_URL}${path}`,
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+  },
+  breadcrumbSchema(crumbs),
+  ...(data.faqs.length ? [faqSchema(data.faqs)] : []),
+];
+const dateLabel = updated.toLocaleDateString("es-EC", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<PageLayout title={data.metaTitle} description={data.description} schema={schema} ogType="article">
+  <article>
+    <PageHero title={data.title} intro={data.description} crumbs={crumbs}>
+      <p class="mt-6 text-sm text-surface-500 dark:text-surface-400">
+        Por el equipo de <a href="/sobre-nosotros/" class="underline underline-offset-4">Suit Software</a>. Actualizado el <time datetime={updated.toISOString()}>{dateLabel}</time>.
+      </p>
+    </PageHero>
+    <div class="article-body max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 text-lg">
+      <Content />
+    </div>
+  </article>
+  {data.faqs.length > 0 && <Faq title="Preguntas frecuentes" faqs={data.faqs} />}
+</PageLayout>

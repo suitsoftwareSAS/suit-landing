@@ -3,9 +3,11 @@ import type { Lang } from "../i18n/translations";
 
 interface Props {
   lang: Lang;
+  alternates?: Partial<Record<Lang, string>>;
 }
 
-const { lang } = Astro.props;
+const { lang, alternates = {} } = Astro.props;
+const paths = { es: alternates.es ?? "/", en: alternates.en ?? "/en/" };
 ---
 
 <div class="relative" id="lang-switcher">
@@ -40,8 +42,9 @@ const { lang } = Astro.props;
   </button>
 
   <div id="lang-dropdown" class="hidden absolute right-0 mt-2 w-40 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 shadow-lg z-50 overflow-hidden">
-    <button
-      data-lang="es"
+    <a
+      href={paths.es}
+      hreflang="es"
       class:list={[
         "lang-option w-full px-4 py-2.5 text-left text-sm flex items-center gap-3 transition-colors",
         lang === "es" ? "bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 font-medium" : "text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-700"
@@ -52,9 +55,10 @@ const { lang } = Astro.props;
         <rect y="120" width="640" height="240" fill="#FFC400"/>
       </svg>
       Español
-    </button>
-    <button
-      data-lang="en"
+    </a>
+    <a
+      href={paths.en}
+      hreflang="en"
       class:list={[
         "lang-option w-full px-4 py-2.5 text-left text-sm flex items-center gap-3 transition-colors",
         lang === "en" ? "bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 font-medium" : "text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-700"
@@ -71,14 +75,13 @@ const { lang } = Astro.props;
         <rect width="364.8" height="258.46" fill="#192F5D"/>
       </svg>
       English
-    </button>
+    </a>
   </div>
 </div>
 
 <script>
   const toggle = document.getElementById("lang-toggle");
   const dropdown = document.getElementById("lang-dropdown");
-  const options = document.querySelectorAll(".lang-option");
 
   toggle?.addEventListener("click", () => {
     dropdown?.classList.toggle("hidden");
@@ -88,22 +91,5 @@ const { lang } = Astro.props;
     if (!(e.target as HTMLElement).closest("#lang-switcher")) {
       dropdown?.classList.add("hidden");
     }
-  });
-
-  options.forEach((option) => {
-    option.addEventListener("click", () => {
-      const lang = (option as HTMLElement).dataset.lang;
-      const currentPath = window.location.pathname;
-      const pathParts = currentPath.split("/").filter(Boolean);
-
-      // Remove current lang prefix if present
-      if (pathParts[0] === "en" || pathParts[0] === "es") {
-        pathParts.shift();
-      }
-
-      // Spanish is default (root), English goes to /en/
-      const newPath = lang === "es" ? `/${pathParts.join("/")}` : `/en/${pathParts.join("/")}`;
-      window.location.href = newPath || "/";
-    });
   });
 </script>

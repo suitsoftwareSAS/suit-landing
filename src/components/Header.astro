@@ -4,16 +4,18 @@ import LanguageSwitcher from "./LanguageSwitcher.astro";
 
 interface Props {
   lang?: Lang;
+  /** Path of this page in the other languages, when a translation exists */
+  alternates?: Partial<Record<Lang, string>>;
 }
 
-const { lang = "en" } = Astro.props;
+const { lang = "en", alternates } = Astro.props;
 ---
 
 <header id="site-header" class="fixed top-0 left-0 right-0 z-50 glass bg-white/90 dark:bg-surface-950/90 border-b border-surface-200/50 dark:border-surface-800/50 transition-shadow duration-300">
   <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between items-center h-16 lg:h-18">
       <!-- Logo -->
-      <a href={lang === "en" ? "/" : `/${lang}/`} class="flex items-center gap-3 group">
+      <a href={lang === "en" ? "/en/" : "/"} class="flex items-center gap-3 group">
         <img src="/logo-dark.svg" alt="Suit Software" width="283" height="424" class="h-8 lg:h-9 w-auto block dark:hidden transition-transform duration-300 group-hover:scale-105" />
         <img src="/logo-white.svg" alt="Suit Software" width="283" height="424" class="h-8 lg:h-9 w-auto hidden dark:block transition-transform duration-300 group-hover:scale-105" />
         <span class="text-lg lg:text-xl font-black text-brand-900 dark:text-white tracking-tight font-sans">Suit Software</span>
@@ -32,7 +34,7 @@ const { lang = "en" } = Astro.props;
         </a>
 
         <!-- 2. Language Switcher -->
-        <LanguageSwitcher lang={lang} />
+        <LanguageSwitcher lang={lang} alternates={alternates} />
 
         <!-- 3. Dark Mode Toggle -->
         <button id="theme-toggle" class="p-2.5 text-surface-500 dark:text-surface-400 hover:text-surface-700 dark:hover:text-surface-200 rounded-lg hover:bg-surface-100 dark:hover:bg-surface-800 transition-all duration-200" aria-label="Toggle theme">
@@ -107,7 +109,8 @@ const { lang = "en" } = Astro.props;
     document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
       anchor.addEventListener("click", (e) => {
         e.preventDefault();
-        const target = document.querySelector(anchor.getAttribute("href") as string);
+        const hash = anchor.getAttribute("href") as string;
+        const target = hash.length > 1 ? document.querySelector(hash) : null;
         if (target) {
           target.scrollIntoView({ behavior: "smooth", block: "start" });
         }

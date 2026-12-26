@@ -1,0 +1,89 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { breadcrumbSchema } from "../data/site";
+
+const crumbs = [
+  { name: "Inicio", path: "/" },
+  { name: "Casos de éxito", path: "/casos-de-exito/" },
+];
+
+const cases = [
+  {
+    id: "upoints",
+    name: "Upoints",
+    title: "Upoints: fidelización de clientes con puntos y QR",
+    url: "https://upoints.ec/",
+    image: { src: "/dash_upoints.webp", width: 1909, height: 950 },
+    problem:
+      "Cafeterías, restaurantes, barberías y tiendas usan tarjetas de cartón para premiar a sus clientes. Se pierden, no dejan datos y no permiten avisarle a nadie que tiene un premio pendiente.",
+    solution:
+      "Una plataforma donde el cliente acumula puntos escaneando un código QR, sin obligarlo a descargar una app. El negocio registra compras y canjes desde la caja y ve la actividad en su panel.",
+    features: [
+      "Acceso desde la web, Android y iPhone",
+      "Tarjetas en Apple Wallet y Google Wallet",
+      "Mensajes por WhatsApp para clientes que dejaron de venir",
+      "Accesos separados para caja y administración",
+    ],
+    service: { href: "/desarrollo-de-aplicaciones-moviles/", label: "Desarrollo de aplicaciones móviles" },
+  },
+  {
+    id: "propi",
+    name: "Propi",
+    title: "Propi: administración de condominios en Ecuador",
+    url: "https://propi.suitsoftware.com/",
+    image: { src: "/dash_propi.webp", width: 1600, height: 859 },
+    problem:
+      "Muchos edificios se administran con planillas y grupos de WhatsApp. Conciliar pagos toma días, las facturas se emiten aparte y el consejo no sabe cómo están las cuentas.",
+    solution:
+      "Un sistema que centraliza cobros, facturación electrónica del SRI y reportes. Los residentes informan sus pagos por WhatsApp y la administración los concilia en el mismo lugar.",
+    features: [
+      "Facturación electrónica SRI con cálculo de IVA",
+      "Control de mora y pagos pendientes",
+      "Reportes mensuales para el consejo",
+      "Portal para residentes con saldos y documentos",
+    ],
+    service: { href: "/desarrollo-de-software-a-medida/", label: "Desarrollo de software a medida" },
+  },
+];
+---
+
+<PageLayout
+  title="Casos de Éxito de Desarrollo de Software | Suit Software"
+  description="Conoce Upoints y Propi, dos productos de software creados en Ecuador por Suit Software: fidelización de clientes y administración de condominios con SRI."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <PageHero
+    title="Casos de éxito"
+    intro="Dos productos ecuatorianos que diseñamos, desarrollamos y mantenemos. Hacer nuestros propios productos nos enseñó lo mismo que aplicamos con cada cliente: lanzar pronto, medir y mejorar."
+    crumbs={crumbs}
+  />
+  {cases.map((item, index) => (
+    <section id={item.id} class:list={["scroll-mt-16 py-20 lg:py-24", index % 2 ? "bg-white dark:bg-surface-950" : "bg-surface-50 dark:bg-surface-900"]}>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-surface-900 dark:text-white text-balance font-sans">{item.title}</h2>
+        <img src={item.image.src} width={item.image.width} height={item.image.height} alt={`Pantalla principal de ${item.name}`} loading={index ? "lazy" : "eager"} class="mt-10 w-full h-auto rounded-2xl border border-surface-200 dark:border-surface-700 shadow-xl" />
+        <div class="mt-10 grid md:grid-cols-3 gap-10 text-surface-600 dark:text-surface-300 leading-relaxed">
+          <div>
+            <h3 class="mb-3 text-xl font-bold text-surface-900 dark:text-white font-sans">El problema</h3>
+            <p>{item.problem}</p>
+          </div>
+          <div>
+            <h3 class="mb-3 text-xl font-bold text-surface-900 dark:text-white font-sans">Lo que construimos</h3>
+            <p>{item.solution}</p>
+          </div>
+          <div>
+            <h3 class="mb-3 text-xl font-bold text-surface-900 dark:text-white font-sans">Funciones principales</h3>
+            <ul class="list-disc pl-5 flex flex-col gap-2 marker:text-brand-400">
+              {item.features.map((feature) => <li>{feature}</li>)}
+            </ul>
+          </div>
+        </div>
+        <p class="mt-10 flex flex-wrap gap-x-8 gap-y-3 font-bold text-brand-600 dark:text-brand-300">
+          <a href={item.url} target="_blank" rel="noopener" class="underline underline-offset-4">Visitar {item.name}</a>
+          <a href={item.service.href} class="underline underline-offset-4">{item.service.label}</a>
+        </p>
+      </div>
+    </section>
+  ))}
+</PageLayout>

@@ -1,0 +1,39 @@
+---
+import type { Crumb } from "../data/site";
+
+interface Props {
+  title: string;
+  intro: string;
+  crumbs: Crumb[];
+  cta?: string;
+}
+
+const { title, intro, crumbs, cta } = Astro.props;
+---
+
+<section class="pt-32 pb-16 lg:pt-40 lg:pb-20 bg-gradient-to-br from-white via-brand-50/40 to-white dark:from-surface-950 dark:via-brand-900/20 dark:to-surface-950">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav aria-label="Ruta de navegación" class="mb-6">
+      <ol class="flex flex-wrap gap-2 text-sm text-surface-500 dark:text-surface-400">
+        {crumbs.map((crumb, index) => (
+          <li class="flex gap-2">
+            {index < crumbs.length - 1 ? (
+              <>
+                <a href={crumb.path} class="hover:text-brand-600 dark:hover:text-brand-300 underline-offset-4 hover:underline">{crumb.name}</a>
+                <span aria-hidden="true">/</span>
+              </>
+            ) : (
+              <span aria-current="page">{crumb.name}</span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <h1 class="max-w-4xl text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1] text-surface-900 dark:text-white text-balance font-sans">{title}</h1>
+    <p class="mt-6 max-w-3xl text-lg sm:text-xl leading-relaxed text-surface-600 dark:text-surface-300">{intro}</p>
+    {cta && (
+      <a href="#contact" class="mt-8 inline-flex items-center px-8 py-4 text-base font-bold text-white bg-gradient-to-r from-accent-700 to-accent-600 hover:from-brand-600 hover:to-accent-700 rounded-xl shadow-lg shadow-accent-500/30 transition-colors">{cta}</a>
+    )}
+    <slot />
+  </div>
+</section>

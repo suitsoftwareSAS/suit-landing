@@ -1,0 +1,12 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import PageHero from "../components/PageHero.astro";
+---
+
+<PageLayout title="Página no encontrada | Suit Software" description="La página que buscas no existe o cambió de dirección." noindex>
+  <PageHero
+    title="No encontramos esta página"
+    intro="Puede que la dirección haya cambiado. Vuelve al inicio o cuéntanos qué buscabas en el formulario."
+    crumbs={[{ name: "Inicio", path: "/" }, { name: "Página no encontrada", path: "/404/" }]}
+  />
+</PageLayout>

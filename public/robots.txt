@@ -1,0 +1,6 @@
+# Todos los buscadores y asistentes de IA pueden leer el sitio
+# (Googlebot, Bingbot, OAI-SearchBot, GPTBot, Claude-SearchBot, PerplexityBot...)
+User-agent: *
+Allow: /
+
+Sitemap: https://suitsoftware.com/sitemap-index.xml
