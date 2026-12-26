@@ -16,10 +16,10 @@ export const translations = {
 
     // Hero
     "hero.tagline": "Software Consultancy",
-    "hero.title.line1": "We Build Software",
-    "hero.title.highlight": "That Grows",
-    "hero.title.line2": "Your Business",
-    "hero.description": "We develop modern software to scale businesses.",
+    "hero.title.line1": "Custom Software",
+    "hero.title.highlight": "and MVPs Built",
+    "hero.title.line2": "in Ecuador",
+    "hero.description": "Suit Software is an Ecuadorian software company. We build custom software, mobile apps and web platforms, and we specialize in minimum viable products (MVPs).",
     "hero.cta.primary": "Start a Project",
     "hero.cta.secondary": "Our Services",
     "hero.stat.projects": "Projects Delivered",
@@ -28,8 +28,8 @@ export const translations = {
 
     // Success Stories
     "successStories.label": "Success Stories",
-    "successStories.title": "Software That Delivers Real Results",
-    "successStories.description": "Two examples of how we've helped businesses automate processes and grow.",
+    "successStories.title": "Products We Have Designed and Launched",
+    "successStories.description": "Upoints and Propi are software products created by our team, live and in use in Ecuador.",
     "successStories.cta": "View case →",
     "successStories.upoints.category": "Digital Loyalty",
     "successStories.upoints.result": "More repeat purchases, more retention",
@@ -46,9 +46,20 @@ export const translations = {
 
     // Services
     "services.label": "What we do",
-    "services.title": "Services built for every stage of your growth.",
-    "services.description":
-      "Explore how we help businesses transform with modern technology solutions.",
+    "services.title": "Software development for every stage of your business",
+    "services.description": "From the first version of an idea to the system that runs your whole operation.",
+    "services.custom.title": "Custom Software",
+    "services.custom.description":
+      "Systems built around how your company works: sales, inventory, billing, bookings and reports in one place.",
+    "services.custom.item1": "Internal and management systems",
+    "services.custom.item2": "Integrations and APIs",
+    "services.custom.item3": "Process automation",
+    "services.mvp.title": "MVP Development",
+    "services.mvp.description":
+      "The first working version of your product, with just the features you need to test it with real users.",
+    "services.mvp.item1": "Scope focused on one hypothesis",
+    "services.mvp.item2": "Clickable prototype before coding",
+    "services.mvp.item3": "Usage metrics from day one",
     "services.web.title": "Web Development",
     "services.web.description":
       "Modern, responsive websites and web applications built with the latest technologies and best practices.",
@@ -161,6 +172,8 @@ export const translations = {
     "contact.form.company": "Company",
     "contact.form.service": "Service Interested In",
     "contact.form.service.placeholder": "Select a service",
+    "contact.form.service.mvp": "MVP Development",
+    "contact.form.service.custom": "Custom Software",
     "contact.form.service.web": "Web Development",
     "contact.form.service.mobile": "Mobile App Development",
     "contact.form.service.uiux": "UI/UX Design",
@@ -183,10 +196,10 @@ export const translations = {
       "Sorry, there was an error sending your message. Please try again or contact us directly.",
 
     // Footer
-    "footer.description":
-      "We deliver high-quality software solutions with a focus on user experience and modern design principles. Your trusted partner in digital transformation.",
+    "footer.description": "Ecuadorian software company specialized in custom software and minimum viable products (MVPs). Offices in Loja, Cuenca and Quito.",
     "footer.services": "Services",
     "footer.company": "Company",
+    "footer.company.cases": "Success Stories",
     "footer.company.about": "About Us",
     "footer.company.careers": "Careers",
     "footer.company.blog": "Blog",
@@ -202,24 +215,24 @@ export const translations = {
     "nav.services": "Servicios",
     "nav.clients": "Clientes",
     "nav.contact": "Contacto",
-    "nav.getStarted": "Empezar",
+    "nav.getStarted": "Cotizar proyecto",
 
     // Hero
     "hero.tagline": "Consultora de Software",
-    "hero.title.line1": "Creamos Software",
-    "hero.title.highlight": "Que Hacen Crecer",
-    "hero.title.line2": "Tu Negocio",
-    "hero.description": "Desarrollamos software moderno para escalar negocios.",
-    "hero.cta.primary": "Iniciar Proyecto",
-    "hero.cta.secondary": "Nuestros Servicios",
+    "hero.title.line1": "Desarrollo de software",
+    "hero.title.highlight": "a medida y MVP",
+    "hero.title.line2": "en Ecuador",
+    "hero.description": "Suit Software es una empresa ecuatoriana de desarrollo de software a la medida. Creamos aplicaciones móviles, plataformas web y sistemas para empresas, y nos especializamos en productos mínimos viables (MVP).",
+    "hero.cta.primary": "Cotizar mi proyecto",
+    "hero.cta.secondary": "Ver servicios",
     "hero.stat.projects": "Proyectos Entregados",
     "hero.stat.satisfaction": "Satisfacci\u00f3n del Cliente",
     "hero.stat.support": "Soporte",
 
     // Success Stories
     "successStories.label": "Casos de Éxito",
-    "successStories.title": "Software que genera resultados reales",
-    "successStories.description": "Dos ejemplos de cómo ayudamos a empresas a automatizar procesos y crecer.",
+    "successStories.title": "Productos que diseñamos y lanzamos",
+    "successStories.description": "Upoints y Propi son productos de software creados por nuestro equipo, en funcionamiento en Ecuador.",
     "successStories.cta": "Ver caso",
     "successStories.upoints.category": "Lealtad digital",
     "successStories.upoints.result": "Más recompra y retención",
@@ -236,19 +249,27 @@ export const translations = {
 
     // Services
     "services.label": "Lo que hacemos",
-    "services.title":
-      "Servicios construidos para cada etapa de tu crecimiento.",
-    "services.description":
-      "Explora c\u00f3mo ayudamos a las empresas a transformarse con soluciones tecnol\u00f3gicas modernas.",
-    "services.web.title": "Desarrollo Web",
-    "services.web.description":
-      "Sitios web modernos y responsivos, y aplicaciones web construidas con las \u00faltimas tecnolog\u00edas y mejores pr\u00e1cticas.",
+    "services.title": "Desarrollo de software para cada etapa de tu negocio",
+    "services.description": "Desde la primera versión de una idea hasta el sistema que maneja toda tu operación.",
+    "services.custom.title": "Software a medida",
+    "services.custom.description":
+      "Sistemas construidos según cómo trabaja tu empresa: ventas, inventario, facturación, reservas y reportes en un solo lugar.",
+    "services.custom.item1": "Sistemas internos y de gestión",
+    "services.custom.item2": "Integraciones y APIs",
+    "services.custom.item3": "Automatización de procesos",
+    "services.mvp.title": "Desarrollo de MVP",
+    "services.mvp.description":
+      "La primera versión funcional de tu producto, con lo justo para probarla con usuarios reales antes de invertir más.",
+    "services.mvp.item1": "Alcance enfocado en una hipótesis",
+    "services.mvp.item2": "Prototipo navegable antes de programar",
+    "services.mvp.item3": "Métricas de uso desde el primer día",
+    "services.web.title": "Desarrollo web",
+    "services.web.description": "Páginas web, tiendas en línea y plataformas a medida, rápidas y preparadas para aparecer en Google.",
     "services.web.item1": "React, Vue, Angular",
     "services.web.item2": "Node.js, Python, PHP",
     "services.web.item3": "Soluciones E-commerce",
-    "services.mobile.title": "Apps M\u00f3viles",
-    "services.mobile.description":
-      "Aplicaciones m\u00f3viles nativas y multiplataforma para iOS y Android con experiencias de usuario excepcionales.",
+    "services.mobile.title": "Desarrollo de aplicaciones móviles",
+    "services.mobile.description": "Apps para Android y iPhone, con el panel de administración y las integraciones que tu negocio necesita.",
     "services.mobile.item1": "React Native, Flutter",
     "services.mobile.item2": "iOS y Android Nativo",
     "services.mobile.item3": "Optimizaci\u00f3n App Store",
@@ -267,9 +288,8 @@ export const translations = {
     "services.readMore": "Saber m\u00e1s",
 
     // Process
-    "process.title": "Nuestro Proceso",
-    "process.description":
-      "Una metodolog\u00eda probada para entregar tu proyecto a tiempo y superar expectativas.",
+    "process.title": "Cómo trabajamos",
+    "process.description": "Cuatro etapas, con entregas que puedes revisar antes de pasar a la siguiente.",
     "process.step1.title": "Descubrimiento",
     "process.step1.description":
       "Entender tus necesidades y definir los requisitos del proyecto.",
@@ -332,12 +352,10 @@ export const translations = {
 
     // Contact
     "contact.label": "Ponte en Contacto",
-    "contact.title": "Contáctanos",
-    "contact.description":
-      "\u00bfListo para iniciar tu pr\u00f3ximo proyecto? Hablemos sobre c\u00f3mo podemos hacer realidad tu visi\u00f3n.",
+    "contact.title": "Cotiza tu proyecto de software",
+    "contact.description": "Cuéntanos qué necesitas construir y te respondemos en 24 horas.",
     "contact.info.title": "Iniciemos una Conversaci\u00f3n",
-    "contact.info.description":
-      "Estamos aqu\u00ed para ayudarte a transformar tus ideas en realidad. Ya sea que necesites un sitio web, una app m\u00f3vil o consultor\u00eda en la nube, nuestro equipo est\u00e1 listo.",
+    "contact.info.description": "Cuéntanos tu idea o el proceso que quieres resolver. Puede ser un MVP, un sistema para tu empresa, una app móvil o una página web.",
     "contact.email": "Correo",
     "contact.phone": "Tel\u00e9fono",
     "contact.office": "Oficina",
@@ -351,6 +369,8 @@ export const translations = {
     "contact.form.company": "Empresa",
     "contact.form.service": "Servicio de Inter\u00e9s",
     "contact.form.service.placeholder": "Selecciona un servicio",
+    "contact.form.service.mvp": "Desarrollo de MVP",
+    "contact.form.service.custom": "Software a medida",
     "contact.form.service.web": "Desarrollo Web",
     "contact.form.service.mobile": "Desarrollo de Apps M\u00f3viles",
     "contact.form.service.uiux": "Dise\u00f1o UI/UX",
@@ -373,11 +393,11 @@ export const translations = {
       "Lo sentimos, hubo un error al enviar tu mensaje. Por favor int\u00e9ntalo de nuevo o cont\u00e1ctanos directamente.",
 
     // Footer
-    "footer.description":
-      "Entregamos soluciones de software de alta calidad con enfoque en experiencia de usuario y principios de dise\u00f1o moderno. Tu socio de confianza en transformaci\u00f3n digital.",
+    "footer.description": "Empresa ecuatoriana de desarrollo de software a la medida, especializada en productos mínimos viables (MVP). Oficinas en Loja, Cuenca y Quito.",
     "footer.services": "Servicios",
     "footer.company": "Empresa",
-    "footer.company.about": "Sobre Nosotros",
+    "footer.company.cases": "Casos de éxito",
+    "footer.company.about": "Sobre nosotros",
     "footer.company.careers": "Carreras",
     "footer.company.blog": "Blog",
     "footer.company.contact": "Contacto",

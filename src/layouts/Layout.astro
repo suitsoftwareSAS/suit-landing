@@ -1,21 +1,52 @@
 ---
 import type { Lang } from "../i18n/translations";
+import { ORG_ID, SITE_URL, organizationSchema } from "../data/site";
 
 export interface Props {
   title?: string;
   description?: string;
   lang?: Lang;
+  /** Path of this page in each language, when a translation exists */
+  alternates?: Partial<Record<Lang, string>>;
+  /** Extra schema.org nodes for this page */
+  schema?: object[];
+  ogType?: "website" | "article";
+  noindex?: boolean;
 }
 
 const {
   title = "Suit Software - Modern Software Solutions",
   description = "High-quality web development, mobile apps, UI/UX design, and cloud consulting services.",
   lang = "en",
+  alternates,
+  schema = [],
+  ogType = "website",
+  noindex = false,
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const ogImage = `${SITE_URL}/og-image.png`;
+const htmlLang = lang === "es" ? "es-EC" : "en";
+
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    organizationSchema,
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: "Suit Software",
+      inLanguage: ["es-EC", "en"],
+      publisher: { "@id": ORG_ID },
+    },
+    ...schema,
+  ],
+}).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -65,7 +96,9 @@ const {
         window.addEventListener("load", loadAnalytics);
       }
     </script>
-    <link rel="icon" type="image/svg+xml" href="/logo-white.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta
@@ -73,6 +106,30 @@ const {
       content="yi3ui9a15tyuw74cofv68ycq038r3w"
     />
     <title>{title}</title>
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {
+      alternates && (
+        <>
+          {alternates.es && <link rel="alternate" hreflang="es" href={`${SITE_URL}${alternates.es}`} />}
+          {alternates.en && <link rel="alternate" hreflang="en" href={`${SITE_URL}${alternates.en}`} />}
+          {alternates.es && <link rel="alternate" hreflang="x-default" href={`${SITE_URL}${alternates.es}`} />}
+        </>
+      )
+    }
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Suit Software" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === "es" ? "es_EC" : "en_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
+    <!-- Content must stay visible when JavaScript does not run -->
+    <noscript><style is:inline>.reveal-on-scroll { opacity: 1 !important; transform: none !important; }</style></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Load Google Fonts asynchronously to avoid render-blocking -->

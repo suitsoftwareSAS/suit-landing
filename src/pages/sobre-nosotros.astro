@@ -1,0 +1,57 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { ORG_ID, SITE_URL, breadcrumbSchema } from "../data/site";
+
+const crumbs = [
+  { name: "Inicio", path: "/" },
+  { name: "Sobre nosotros", path: "/sobre-nosotros/" },
+];
+const facts = [
+  ["Razón social", "SUITSOFTWARE S.A.S."],
+  ["Especialidad", "Software a la medida y productos mínimos viables (MVP)"],
+  ["Servicios", "Sistemas para empresas, apps móviles, desarrollo web, diseño UI/UX y nube en AWS"],
+  ["Productos propios", "Upoints y Propi"],
+  ["Oficinas", "Loja, Cuenca y Quito, Ecuador"],
+  ["Cobertura", "Todo el Ecuador, de forma remota"],
+  ["Idiomas", "Español e inglés"],
+  ["Contacto", "contact@suitsoftware.com, +593 99 571 0255"],
+];
+const h2 = "text-3xl sm:text-4xl font-black tracking-tight text-surface-900 dark:text-white font-sans";
+---
+
+<PageLayout
+  title="Sobre Suit Software | Empresa de Software en Ecuador"
+  description="Suit Software es una empresa de desarrollo de software en Ecuador con oficinas en Loja, Cuenca y Quito, especializada en software a la medida y MVP."
+  schema={[
+    { "@type": "AboutPage", url: `${SITE_URL}/sobre-nosotros/`, mainEntity: { "@id": ORG_ID } },
+    breadcrumbSchema(crumbs),
+  ]}
+>
+  <PageHero
+    title="Una empresa de software ecuatoriana que también crea sus propios productos"
+    intro="Suit Software desarrolla software a la medida para empresas y emprendimientos del Ecuador. Nos especializamos en productos mínimos viables: primeras versiones que salen al mercado, se prueban con usuarios reales y crecen a partir de lo aprendido."
+    crumbs={crumbs}
+  />
+  <section class="py-20 lg:py-24 bg-surface-50 dark:bg-surface-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16">
+      <div class="text-lg text-surface-600 dark:text-surface-300 leading-relaxed flex flex-col gap-5">
+        <h2 class={h2}>Cómo pensamos el software</h2>
+        <p>Construimos <a href="/casos-de-exito/#upoints" class="text-brand-600 dark:text-brand-300 underline underline-offset-4">Upoints</a> y <a href="/casos-de-exito/#propi" class="text-brand-600 dark:text-brand-300 underline underline-offset-4">Propi</a> desde cero y los operamos todos los días. Por eso conocemos los dos lados: el de quien programa y el de quien tiene que vender, cobrar y dar soporte.</p>
+        <p>Esa experiencia nos dejó una forma de trabajar. Preguntamos primero qué problema se quiere resolver, recortamos lo que no hace falta y mostramos avances que se pueden usar, no solo presentaciones.</p>
+        <p>También conocemos lo que un negocio necesita aquí: facturación electrónica del SRI, clientes que escriben por WhatsApp y personas que hacen casi todo desde el celular.</p>
+      </div>
+      <div>
+        <h2 class={h2}>Datos de la empresa</h2>
+        <dl class="mt-6 divide-y divide-surface-200 dark:divide-surface-700">
+          {facts.map(([label, value]) => (
+            <div class="py-4 grid sm:grid-cols-3 gap-1 sm:gap-4">
+              <dt class="font-bold text-surface-900 dark:text-white">{label}</dt>
+              <dd class="sm:col-span-2 text-surface-600 dark:text-surface-300">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+</PageLayout>

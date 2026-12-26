@@ -4,25 +4,30 @@ import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import SuccessStories from "../components/SuccessStories.astro";
 import Services from "../components/Services.astro";
-import Clients from "../components/Clients.astro";
+import Faq from "../components/Faq.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
+import { homeFaqs } from "../data/home";
+import { faqSchema } from "../data/site";
 import "../styles/global.css";
 
 const lang = "es";
+const alternates = { es: "/", en: "/en/" };
 ---
 
 <Layout
-  title="Suit Software - Soluciones de Software Modernas"
-  description="Desarrollo web de alta calidad, aplicaciones móviles, diseño UI/UX y servicios de consultoría en la nube. Transforma tu negocio con soluciones de software modernas."
+  title="Desarrollo de Software a Medida y MVP en Ecuador | Suit Software"
+  description="Empresa de desarrollo de software en Ecuador. Creamos software a la medida, MVP, aplicaciones móviles y plataformas web para empresas y startups. Cotiza hoy."
   lang={lang}
+  alternates={alternates}
+  schema={[faqSchema(homeFaqs[lang])]}
 >
   <Header lang={lang} />
   <main>
     <Hero lang={lang} />
     <SuccessStories lang={lang} />
     <Services lang={lang} />
-    <Clients lang={lang} />
+    <Faq title="Preguntas frecuentes sobre desarrollo de software en Ecuador" faqs={homeFaqs[lang]} />
     <Contact lang={lang} />
   </main>
   <Footer lang={lang} />

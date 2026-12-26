@@ -1,0 +1,109 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import PageHero from "./PageHero.astro";
+import Faq from "./Faq.astro";
+import type { ServicePageData } from "../data/services";
+import { ORG_ID, SITE_URL, breadcrumbSchema, faqSchema } from "../data/site";
+
+interface Props {
+  service: ServicePageData;
+}
+
+const { service } = Astro.props;
+const crumbs = [
+  { name: "Inicio", path: "/" },
+  { name: service.name, path: service.path },
+];
+const schema = [
+  {
+    "@type": "Service",
+    "@id": `${SITE_URL}${service.path}#service`,
+    name: service.h1,
+    serviceType: service.name,
+    description: service.metaDescription,
+    url: `${SITE_URL}${service.path}`,
+    provider: { "@id": ORG_ID },
+    areaServed: { "@type": "Country", name: "Ecuador" },
+  },
+  breadcrumbSchema(crumbs),
+  faqSchema(service.faqs),
+];
+const h2 = "text-3xl sm:text-4xl font-black tracking-tight text-surface-900 dark:text-white text-balance font-sans";
+---
+
+<PageLayout title={service.metaTitle} description={service.metaDescription} schema={schema}>
+  <PageHero title={service.h1} intro={service.intro} crumbs={crumbs} cta="Cotizar mi proyecto" />
+
+  <section class="py-20 lg:py-24 bg-surface-50 dark:bg-surface-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class={h2}>{service.buildsTitle}</h2>
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
+        {service.builds.map((item) => (
+          <div class="border-t-2 border-brand-300 dark:border-brand-600 pt-5">
+            <h3 class="text-xl font-bold text-surface-900 dark:text-white font-sans">{item.title}</h3>
+            <p class="mt-2 text-surface-600 dark:text-surface-300 leading-relaxed">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-24 bg-white dark:bg-surface-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class={h2}>{service.whenTitle}</h2>
+      <div class="mt-10 grid md:grid-cols-2 gap-10 lg:gap-16">
+        <div>
+          <h3 class="text-xl font-bold text-brand-600 dark:text-brand-300 font-sans">Sí, cuando</h3>
+          <ul class="mt-4 flex flex-col gap-4 list-disc pl-5 marker:text-brand-400 text-surface-700 dark:text-surface-300 leading-relaxed">
+            {service.whenYes.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-surface-900 dark:text-white font-sans">Todavía no, cuando</h3>
+          <ul class="mt-4 flex flex-col gap-4 list-disc pl-5 marker:text-surface-400 text-surface-700 dark:text-surface-300 leading-relaxed">
+            {service.whenNo.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-24 bg-surface-50 dark:bg-surface-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class={h2}>{service.stepsTitle}</h2>
+      <ol class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {service.steps.map((step, index) => (
+          <li>
+            <span class="flex items-center justify-center w-12 h-12 rounded-xl bg-brand-600 text-white text-lg font-black font-sans" aria-hidden="true">{index + 1}</span>
+            <h3 class="mt-4 text-xl font-bold text-surface-900 dark:text-white font-sans">{step.title}</h3>
+            <p class="mt-2 text-surface-600 dark:text-surface-300 leading-relaxed">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-24 bg-white dark:bg-surface-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <img src={`/dash_${service.example.anchor}.webp`} alt={`Pantalla de ${service.example.anchor === "propi" ? "Propi" : "Upoints"}`} width={service.example.anchor === "propi" ? 1600 : 1909} height={service.example.anchor === "propi" ? 859 : 950} loading="lazy" class="w-full h-auto rounded-2xl border border-surface-200 dark:border-surface-700 shadow-xl" />
+      <div>
+        <h2 class={h2}>{service.example.title}</h2>
+        <p class="mt-5 text-lg text-surface-600 dark:text-surface-300 leading-relaxed">{service.example.text}</p>
+        <a href={`/casos-de-exito/#${service.example.anchor}`} class="mt-6 inline-block font-bold text-brand-600 dark:text-brand-300 underline underline-offset-4">Ver el caso completo</a>
+      </div>
+    </div>
+  </section>
+
+  <Faq title="Preguntas frecuentes" faqs={service.faqs} />
+
+  <section class="py-14 bg-white dark:bg-surface-950">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-xl font-bold text-surface-900 dark:text-white font-sans">También te puede servir</h2>
+      <ul class="mt-4 flex flex-col gap-3">
+        {service.related.map((link) => (
+          <li><a href={link.href} class="text-brand-600 dark:text-brand-300 underline underline-offset-4">{link.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</PageLayout>

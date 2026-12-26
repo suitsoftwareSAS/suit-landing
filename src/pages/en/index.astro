@@ -4,25 +4,30 @@ import Header from "../../components/Header.astro";
 import Hero from "../../components/Hero.astro";
 import SuccessStories from "../../components/SuccessStories.astro";
 import Services from "../../components/Services.astro";
-import Clients from "../../components/Clients.astro";
+import Faq from "../../components/Faq.astro";
 import Contact from "../../components/Contact.astro";
 import Footer from "../../components/Footer.astro";
+import { homeFaqs } from "../../data/home";
+import { faqSchema } from "../../data/site";
 import "../../styles/global.css";
 
 const lang = "en";
+const alternates = { es: "/", en: "/en/" };
 ---
 
 <Layout
-  title="Suit Software - Modern Software Solutions"
-  description="High-quality web development, mobile apps, UI/UX design, and cloud consulting services. Transform your business with modern software solutions."
+  title="Custom Software & MVP Development in Ecuador | Suit Software"
+  description="Ecuadorian software development company building custom software, MVPs, mobile apps and web platforms. Offices in Loja, Cuenca and Quito. Get a quote."
   lang={lang}
+  alternates={alternates}
+  schema={[faqSchema(homeFaqs[lang])]}
 >
   <Header lang={lang} />
   <main>
     <Hero lang={lang} />
     <SuccessStories lang={lang} />
     <Services lang={lang} />
-    <Clients lang={lang} />
+    <Faq title="Frequently asked questions" faqs={homeFaqs[lang]} />
     <Contact lang={lang} />
   </main>
   <Footer lang={lang} />

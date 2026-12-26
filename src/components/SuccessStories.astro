@@ -74,7 +74,9 @@ const cases = [
             <div class="aspect-[16/10] overflow-hidden bg-surface-100 dark:bg-surface-700">
               <img
                 src={caseStudy.dash}
-                alt={t(lang, caseStudy.resultKey)}
+                alt={`${caseStudy.name}: ${t(lang, caseStudy.categoryKey)}`}
+                width="1200"
+                height="750"
                 loading="lazy"
                 class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
               />

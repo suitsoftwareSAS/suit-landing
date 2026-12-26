@@ -5,11 +5,16 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // https://astro.build/config
 export default defineConfig({
+  // Used for canonical URLs, Open Graph, structured data and the sitemap
+  site: "https://suitsoftware.com",
+  trailingSlash: "always",
+
   server: {
     host: "0.0.0.0",
     port: 4321,
@@ -32,5 +37,5 @@ export default defineConfig({
     },
   },
 
-  integrations: [react()],
+  integrations: [react(), sitemap()],
 });
